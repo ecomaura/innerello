@@ -14,6 +14,10 @@ function toSheet(source,data){
 function waOpen(msg){window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank','noopener')}
 
 /* existing forms: log to the sheet (if set) and open WhatsApp */
+document.querySelectorAll('form[data-sheet]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();
+ const d=Object.fromEntries(new FormData(f)),ok=await toSheet(f.dataset.sheet,d);
+ if(ok){f.querySelector('.ok').style.display='block';f.querySelector('.err').style.display='none';f.reset()}
+ else{f.querySelector('.err').style.display='block';let m=f.dataset.sheet+'\n';for(const k in d)if(d[k])m+=`${k}: ${d[k]}\n`;waOpen(m)}});
 document.querySelectorAll('form[data-wa]').forEach(f=>f.onsubmit=e=>{e.preventDefault();
  const d=Object.fromEntries(new FormData(f));let m=f.dataset.wa+'\n';for(const k in d)if(d[k])m+=`${k}: ${d[k]}\n`;
  toSheet(f.dataset.wa,d);waOpen(m);
@@ -128,4 +132,17 @@ document.getElementById('talkForm').onsubmit=async e=>{e.preventDefault();const 
   data.Type='Brochure download';data.Message='Requested company brochure';
   toSheet('Brochure download',data);   /* never block the download if logging fails */
   dl();f.reset();f.querySelector('.ok').style.display='block'};
+})();
+
+/* Innora "Register Now" -> short lead form that writes to the Google Sheet */
+(function(){const btns=document.querySelectorAll('[data-register]');if(!btns.length)return;
+ const r=document.createElement('dialog');r.className='talk';
+ r.innerHTML=`<div class="in"><button class="x" type="button" aria-label="Close">&times;</button><h2>Register Now</h2><p class="lead" style="font-size:1rem">Share your details and we will confirm your seat.</p><br><form id="regForm"><label>Workshop<input name="Workshop" readonly></label><label>Name<input name="Name" required autocomplete="name"></label><label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label><label>Email<input name="Email" type="email" required autocomplete="email"></label><label>Organization / College<input name="Organization"></label><button class="btn" type="submit">Register Now</button><div class="ok">Thank you. We will confirm your seat shortly.</div><div class="err">Something went wrong. Please message us on WhatsApp instead.</div></form></div>`;
+ document.body.appendChild(r);r.querySelector('.x').onclick=()=>r.close();r.addEventListener('click',e=>{if(e.target===r)r.close()});
+ const f=r.querySelector('form');
+ btns.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();f.Workshop.value=b.dataset.register;f.querySelector('.ok').style.display='none';f.querySelector('.err').style.display='none';r.showModal()}));
+ f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),m=d.Workshop,body={Name:d.Name,Phone:d.Phone,Email:d.Email,Type:'Innora registration',Organization:d.Organization,Message:'Workshop: '+m};
+  const ok=await toSheet('Innora registration',body);
+  if(ok){f.querySelector('.ok').style.display='block';f.querySelector('.err').style.display='none';f.reset();f.Workshop.value=m}
+  else{f.querySelector('.err').style.display='block';let t='Hi Innora, I would like to register for: '+m+'\n';for(const k in body)if(body[k]&&k!=='Message')t+=`${k}: ${body[k]}\n`;waOpen(t)}};
 })();
