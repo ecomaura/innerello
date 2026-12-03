@@ -1,7 +1,7 @@
 const WA='917709419800';
 /* Paste the Innora registration link here. Every "Register" button opens it in a new tab.
    Leave empty to keep using the short registration form. */
-const REG_URL='';
+const REG_URL='https://forms.gle/Su2bfbeUR9tLDS2q6';
 /* Paste the Google Apps Script web-app URL here (see docs/google-sheet-setup.md).
    Until it is set, "Talk to us" forms fall back to WhatsApp so no lead is lost. */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbzffMNbAWAtrIMF9T-_Z2cUM-SBdajfac8kyLH7bmmiHnr_48AfyObbPUotTZ2fTxYP/exec';
