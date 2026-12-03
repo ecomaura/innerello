@@ -1,4 +1,4 @@
-const WA='919121052932';
+const WA='917709419800';
 /* Paste the Innora registration link here. Every "Register" button opens it in a new tab.
    Leave empty to keep using the short registration form. */
 const REG_URL='';
