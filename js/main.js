@@ -1,4 +1,7 @@
 const WA='919121052932';
+/* Paste the Innora registration link here. Every "Register" button opens it in a new tab.
+   Leave empty to keep using the short registration form. */
+const REG_URL='';
 /* Paste the Google Apps Script web-app URL here (see docs/google-sheet-setup.md).
    Until it is set, "Talk to us" forms fall back to WhatsApp so no lead is lost. */
 const SHEET_URL='https://script.google.com/macros/s/AKfycbzffMNbAWAtrIMF9T-_Z2cUM-SBdajfac8kyLH7bmmiHnr_48AfyObbPUotTZ2fTxYP/exec';
@@ -30,7 +33,7 @@ dlg.innerHTML=`<div class="in"><button class="x" type="button" aria-label="Close
 document.body.appendChild(dlg);
 dlg.querySelector('.x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-document.querySelectorAll('[data-talk]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();dlg.querySelector('.ok').style.display='none';dlg.showModal()}));
+document.querySelectorAll('[data-talk]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();dlg.querySelector('.ok').style.display='none';dlg.querySelector('[name=Message]').value=b.dataset.topic?'Enquiry about: '+b.dataset.topic:'';dlg.showModal()}));
 document.getElementById('talkForm').onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
  const ok=await toSheet('Talk to us',d);
  if(ok){f.reset();f.querySelector('.ok').style.display='block';f.querySelector('.err').style.display='none'}
@@ -140,7 +143,7 @@ document.getElementById('talkForm').onsubmit=async e=>{e.preventDefault();const 
  r.innerHTML=`<div class="in"><button class="x" type="button" aria-label="Close">&times;</button><h2>Register Now</h2><p class="lead" style="font-size:1rem">Share your details and we will confirm your seat.</p><br><form id="regForm"><label>Workshop<input name="Workshop" readonly></label><label>Name<input name="Name" required autocomplete="name"></label><label>Phone<input name="Phone" type="tel" required autocomplete="tel"></label><label>Email<input name="Email" type="email" required autocomplete="email"></label><label>Organization / College<input name="Organization"></label><button class="btn" type="submit">Register Now</button><div class="ok">Thank you. We will confirm your seat shortly.</div><div class="err">Something went wrong. Please message us on WhatsApp instead.</div></form></div>`;
  document.body.appendChild(r);r.querySelector('.x').onclick=()=>r.close();r.addEventListener('click',e=>{if(e.target===r)r.close()});
  const f=r.querySelector('form');
- btns.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();f.Workshop.value=b.dataset.register;f.querySelector('.ok').style.display='none';f.querySelector('.err').style.display='none';r.showModal()}));
+ btns.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();if(REG_URL){window.open(REG_URL,'_blank','noopener');return}f.Workshop.value=b.dataset.register;f.querySelector('.ok').style.display='none';f.querySelector('.err').style.display='none';r.showModal()}));
  f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f)),m=d.Workshop,body={Name:d.Name,Phone:d.Phone,Email:d.Email,Type:'Innora registration',Organization:d.Organization,Message:'Workshop: '+m};
   const ok=await toSheet('Innora registration',body);
   if(ok){f.querySelector('.ok').style.display='block';f.querySelector('.err').style.display='none';f.reset();f.Workshop.value=m}
