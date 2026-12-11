@@ -1,3 +1,103 @@
 {
-  "newsletters": []
+  "newsletters": [
+    {
+      "slug": "leadership-without-sales-skills-is-just-expensive-management",
+      "title": "Leadership Without Sales Skills Is Just Expensive Management",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/1jr9RlcoXcW5bb5mxq89VmzjnjjivZMPuGFi6558nP5c/edit?usp=sharing"
+    },
+    {
+      "slug": "are-you-serving-clients-or-being-controlled-by-them",
+      "title": "Are You Serving Clients… or Being Controlled by Them?",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/1vQ-0Udq7n0ShpHXmfwlYcgTtxf5yUvpYoSsdaBiE-t8/edit?usp=sharing"
+    },
+    {
+      "slug": "promotion-gave-you-a-title-did-it-make-you-a-leader",
+      "title": "Promotion Gave You a Title. Did It Make You a Leader?",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/1XMisuAvIuRqC0K3uGcLhwg09ZXnZ-Ec0eI9HDJnxu-Q/edit?usp=sharing"
+    },
+    {
+      "slug": "empathy-strength-or-a-soft-excuse-for-weak-decisions",
+      "title": "Empathy: Strength or a Soft Excuse for Weak Decisions?",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/1nN2Mdzyn4xiYr4k6h9cwlLfCHCzW2uhm1uva1HzNgWw/edit?usp=sharing"
+    },
+    {
+      "slug": "iq-built-the-company-eq-decides-who-stays",
+      "title": "IQ Built the Company. EQ Decides Who Stays",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/1u9x85Wadvz5kqKoyDLhKPg6LfPOeFElBMM8R8oxyxOc/edit?usp=sharing"
+    },
+    {
+      "slug": "experience-vs-energy-who-should-actually-lead",
+      "title": "Experience vs Energy: Who Should Actually Lead?",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/1YUJNh_rYK_5lKdMLDxUXjelf0N3NC07zlvA969XEXJw/edit?usp=sharing"
+    },
+    {
+      "slug": "are-companies-adapting-to-gen-z-or-just-afraid-of-losing-the",
+      "title": "Are Companies Adapting to Gen Z… or Just Afraid of Losing Them?",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/15wYbZrAPS5Oz60QJDjEJkMcJynIN_GU7cFSb_Hhpr9M/edit?usp=sharing"
+    },
+    {
+      "slug": "why-communication-is-the-real-growth-engine-in-companies",
+      "title": "Why Communication is the Real Growth Engine in Companies",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/147mbl11njqZEHygupU6yftXNc951RHj6Ib7TSPnSmPA/edit?usp=sharing"
+    },
+    {
+      "slug": "companies-don-t-have-a-talent-problem-they-have-a-leadership",
+      "title": "Companies Don’t Have a Talent Problem- They Have a Leadership Problem",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/1cm0psBF0pRbl1MKjfVHcKU6FfR07Dw8IE8EKIuymTvk/edit?usp=sharing"
+    },
+    {
+      "slug": "future-leaders-will-use-ai-but-not-depend-on-it",
+      "title": "Future Leaders Will Use AI - But Not Depend on It",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/1IuWvHUgb8wcnWkB7XOtYXBftPdhLuG-93SB7qsqxyhU/edit?usp=sharing"
+    },
+    {
+      "slug": "stop-sending-managers-to-workshops-here-s-what-actually-buil",
+      "title": "Stop Sending Managers to Workshops. Here's What Actually Builds Leaders",
+      "date": "",
+      "summary": "",
+      "image": "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1200&q=85",
+      "published": true,
+      "url": "https://docs.google.com/document/d/13xiQTELYuPx_NwwZ7Nz1RswrW8ipbQ24q10Ar497Mpw/edit?usp=sharing"
+    }
+  ]
 }

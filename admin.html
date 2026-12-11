@@ -43,6 +43,15 @@ button:disabled{opacity:.55;cursor:wait}
 #toast.ok{display:block;background:#14633a}#toast.err{display:block;background:var(--danger)}
 .preview{border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:8px;background:#fff;font-size:1.02rem;line-height:1.75}
 .preview>*+*{margin-top:.9em}.preview img{max-width:100%;border-radius:12px}.preview blockquote{border-left:4px solid #35C7CC;padding-left:16px;color:var(--mute)}.preview a{color:var(--teal)}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;padding:8px;border:1px solid #bcd6d9;border-bottom:0;border-radius:12px 12px 0 0;background:var(--mint)}
+.toolbar button{padding:6px 12px;font-size:.85rem;border-radius:8px;background:#fff;color:var(--ink);border:1px solid #bcd6d9}
+.toolbar button:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.rte{min-height:340px;border:1px solid #bcd6d9;border-radius:0 0 12px 12px;padding:18px 20px;background:#fff;font-size:1.02rem;line-height:1.75;overflow-wrap:anywhere}
+.rte:focus{outline:3px solid #4CA3E2;outline-offset:2px}
+.rte>*+*{margin-top:.9em}.rte img{max-width:100%;border-radius:12px}.rte blockquote{border-left:4px solid #35C7CC;padding-left:16px;color:var(--mute)}.rte a{color:var(--teal)}
+.rte:empty:before{content:attr(data-ph);color:#8aa0a5}
+.cover{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.cover img{width:200px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--mint)}
 .hidden{display:none!important}
 .empty{padding:26px 0 8px;color:var(--mute)}
 </style>
@@ -92,17 +101,34 @@ button:disabled{opacity:.55;cursor:wait}
       </div>
       <label for="summary">Summary <span class="meta">(one or two sentences on the listing card)</span></label>
       <input id="summary">
-      <label for="image">Cover image link <span class="meta">(optional, https:// or assets/img/... path)</span></label>
-      <input id="image" placeholder="https://...">
-      <div class="row">
-        <div><label for="format">Content format</label>
-          <select id="format"><option value="md">Simple formatting (Markdown)</option><option value="html">HTML</option></select></div>
-        <div><label>&nbsp;</label><p class="hint" style="margin:0">Markdown: # Heading, **bold**, *italic*, [link](https://...), ![image](https://...), - list, &gt; quote</p></div>
+      <label>Cover image</label>
+      <div class="cover">
+        <img id="coverPrev" alt="" class="hidden">
+        <div class="actions">
+          <button type="button" class="o" id="coverPick">Upload image</button>
+          <button type="button" class="d hidden" id="coverClear">Remove</button>
+        </div>
+        <input type="file" id="coverFile" accept="image/*" class="hidden">
       </div>
-      <label for="content">Content</label>
-      <textarea id="content"></textarea>
-      <label>Preview</label>
-      <div class="preview" id="preview"></div>
+      <p class="hint">JPG, PNG or WebP. Large photos are resized automatically.</p>
+      <label for="url">Link to an existing document <span class="meta">(optional, e.g. a Google Doc. Used when you don't write content below)</span></label>
+      <input id="url" placeholder="https://docs.google.com/...">
+      <label>Content</label>
+      <div class="toolbar" id="toolbar">
+        <button type="button" data-cmd="h2">Heading</button>
+        <button type="button" data-cmd="h3">Subheading</button>
+        <button type="button" data-cmd="p">Paragraph</button>
+        <button type="button" data-cmd="bold"><b>B</b></button>
+        <button type="button" data-cmd="italic"><i>I</i></button>
+        <button type="button" data-cmd="ul">Bullets</button>
+        <button type="button" data-cmd="ol">Numbers</button>
+        <button type="button" data-cmd="quote">Quote</button>
+        <button type="button" data-cmd="link">Link</button>
+        <button type="button" data-cmd="img">Image</button>
+        <button type="button" data-cmd="clear">Clear formatting</button>
+        <input type="file" id="bodyFile" accept="image/*" class="hidden">
+      </div>
+      <div class="rte" id="content" contenteditable="true" data-ph="Write your newsletter here..."></div>
       <div class="actions" style="margin-top:20px">
         <button id="save">Save and publish</button>
         <button class="o" id="cancel">Cancel</button>
@@ -114,7 +140,8 @@ button:disabled{opacity:.55;cursor:wait}
 <script>
 const $ = id => document.getElementById(id);
 let cfg = {repo:'', branch:'', token:''};
-let index = {newsletters:[]}, editingSlug = null;
+let index = {newsletters:[]}, editingSlug = null, editingN = null;
+let cover = {path:'', file:null, preview:''};   /* path = saved image; file = new upload waiting to be saved */
 const VER = '20261211';
 
 /* ---------- helpers ---------- */
@@ -162,9 +189,11 @@ async function readIndex(){
   return d;
 }
 const writeIndex = (d, msg) => putFile('data/newsletters.json', JSON.stringify(d,null,2)+'\n', msg);
-const srcPath = n => `data/sources/${n.slug}.${n.format==='html'?'html':'md'}`;
+const srcPath = n => `data/sources/${n.slug}.${n.format==='md'?'md':'html'}`;
+const isExternal = n => !!n.url && !n.hasPage;
+const pageUrl = n => `newsletters/${n.slug}.html`;
 
-/* ---------- Markdown ---------- */
+/* ---------- Content (visual editor, stored as clean HTML) ---------- */
 function inline(s){
   return esc(s)
    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,a,u)=>`<img src="${safeUrl(u)}" alt="${a}" loading="lazy">`)
@@ -173,7 +202,7 @@ function inline(s){
    .replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>')
    .replace(/`([^`]+)`/g,'<code>$1</code>');
 }
-function md(src){
+function md(src){ /* only used to open older issues that were saved as Markdown */
   const lines = src.replace(/\r/g,'').split('\n'); let out='', list=null, para=[];
   const flushP=()=>{ if(para.length){ out+=`<p>${inline(para.join(' '))}</p>\n`; para=[]; } };
   const flushL=()=>{ if(list){ out+=`</${list}>\n`; list=null; } };
@@ -189,8 +218,61 @@ function md(src){
   }
   flushP(); flushL(); return out;
 }
-const renderBody = (format, text) => format==='html' ? text : md(text);
-const updatePreview = () => { $('preview').innerHTML = renderBody($('format').value, $('content').value) || '<p class="meta">Nothing to preview yet.</p>'; };
+/* Keeps only simple formatting; strips scripts, styles, iframes and event handlers */
+const TAGMAP = {b:'strong',i:'em',div:'p',h1:'h2',h4:'h3',h5:'h3',h6:'h3'};
+const OKTAG = new Set(['p','br','h2','h3','strong','em','u','a','ul','ol','li','blockquote','img','hr','code']);
+const DROP = new Set(['script','style','iframe','object','embed','form','input','button','textarea','select','link','meta','noscript','svg','video','audio']);
+const okImg = u => /^(https?:\/\/|\/|\.\.\/|assets\/|data:image\/(png|jpe?g|gif|webp);)/i.test(u||'');
+function clean(node, doc){
+  const out = doc.createDocumentFragment();
+  for(const c of [...node.childNodes]){
+    if(c.nodeType===3){ out.appendChild(doc.createTextNode(c.nodeValue)); continue; }
+    if(c.nodeType!==1) continue;
+    let t = c.tagName.toLowerCase();
+    if(DROP.has(t)) continue;
+    t = TAGMAP[t]||t;
+    if(!OKTAG.has(t)){ out.appendChild(clean(c, doc)); continue; }
+    const el = doc.createElement(t);
+    if(t==='a'){ const h=c.getAttribute('href')||''; if(safeUrl(h)!=='#'){ el.setAttribute('href',h); if(/^https?:/i.test(h)){ el.setAttribute('target','_blank'); el.setAttribute('rel','noopener'); } } }
+    if(t==='img'){ const u=c.getAttribute('src')||''; if(!okImg(u)) continue; el.setAttribute('src',u); el.setAttribute('alt',c.getAttribute('alt')||''); el.setAttribute('loading','lazy'); }
+    if(!['br','hr','img'].includes(t)) el.appendChild(clean(c, doc));
+    out.appendChild(el);
+  }
+  return out;
+}
+function sanitize(html){
+  const doc = new DOMParser().parseFromString('<body>'+html+'</body>','text/html');
+  const box = doc.createElement('div'); box.appendChild(clean(doc.body, doc));
+  return box.innerHTML.replace(/<p>(\s|<br>)*<\/p>/g,'').trim();
+}
+/* Newsletter pages live in /newsletters/, so images saved as assets/... need ../ on the page */
+const pageBody = html => sanitize(html).replace(/src="assets\//g,'src="../assets/');
+const sourceToHtml = n => text => n.format==='md' ? sanitize(md(text)) : sanitize(text);
+
+/* ---------- Image upload ---------- */
+function resizeImage(file, maxW=1600){
+  return new Promise((res,rej)=>{
+    if(!/^image\//.test(file.type)) return rej(new Error('Please choose an image file'));
+    if(/svg|gif/.test(file.type)) return res({blob:file, ext:file.type.includes('svg')?'svg':'gif'});
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, maxW/img.width), c = document.createElement('canvas');
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      const x = c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? res({blob:b, ext:'jpg'}) : rej(new Error('Could not process this image')), 'image/jpeg', .85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Could not read this image')); };
+    img.src = url;
+  });
+}
+const blobToB64 = blob => new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]); r.onerror=()=>rej(new Error('Could not read the image')); r.readAsDataURL(blob); });
+const blobToDataUrl = blob => new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(new Error('Could not read the image')); r.readAsDataURL(blob); });
+async function uploadImage(blob, ext, slug){
+  const path = `assets/img/newsletters/${slug}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}.${ext}`;
+  await gh(`/contents/${path}`, {method:'PUT', body:JSON.stringify({message:`Upload newsletter image: ${slug}`, content:await blobToB64(blob), branch:cfg.branch})});
+  return path;
+}
 
 /* ---------- Newsletter page template (uses the site's own header, footer and CSS) ---------- */
 const LINKS=[['index.html','Home'],['about.html','About Us'],['corporate.html','Corporate'],['institutes.html','Institutes'],['insights.html','Insights'],['newsletters.html','Newsletters'],['contact.html','Contact Us']];
@@ -242,47 +324,118 @@ function renderList(){
   $('list').innerHTML = items.length ? items.map(n=>`
     <div class="item">
       <div><strong>${esc(n.title)}<span class="badge ${n.published?'':'draft'}">${n.published?'Published':'Draft'}</span></strong>
-        <span class="meta">${esc(n.date||'')} &middot; <a href="newsletters/${esc(n.slug)}.html" target="_blank" rel="noopener">newsletters/${esc(n.slug)}.html</a></span></div>
+        <span class="meta">${n.date?esc(n.date)+' &middot; ':''}${isExternal(n)?`<a href="${esc(safeUrl(n.url))}" target="_blank" rel="noopener">Opens linked document</a>`:`<a href="${esc(pageUrl(n))}" target="_blank" rel="noopener">${esc(pageUrl(n))}</a>`}</span></div>
       <div class="actions"><button class="o" data-edit="${esc(n.slug)}">Edit</button><button class="d" data-del="${esc(n.slug)}">Delete</button></div>
     </div>`).join('') : '<p class="empty">No newsletters yet. Select <b>New newsletter</b> to write the first one.</p>';
 }
-function openEditor(n){
-  editingSlug = n ? n.slug : null;
+function showCover(){
+  const src = cover.preview || cover.path;
+  $('coverPrev').src = src || ''; $('coverPrev').classList.toggle('hidden', !src);
+  $('coverClear').classList.toggle('hidden', !src);
+  $('coverPick').textContent = src ? 'Replace image' : 'Upload image';
+}
+function openEditor(n, bodyHtml){
+  editingSlug = n ? n.slug : null; editingN = n||null;
   $('edTitle').textContent = n ? 'Edit newsletter' : 'New newsletter';
   $('title').value = n?.title||''; $('slug').value = n?.slug||''; $('slug').disabled = !!n;
   $('slugHint').textContent = n ? 'The address cannot change after publishing.' : 'Filled in from the title. This becomes newsletters/<address>.html';
-  $('date').value = n?.date || new Date().toISOString().slice(0,10);
-  $('summary').value = n?.summary||''; $('image').value = n?.image||'';
+  $('date').value = n ? (n.date||'') : new Date().toISOString().slice(0,10);
+  $('summary').value = n?.summary||''; $('url').value = n?.url||'';
   $('published').value = (n?.published ?? true) ? '1':'0';
-  $('format').value = n?.format||'md'; $('content').value = n?.content||'';
-  $('editor').classList.remove('hidden'); updatePreview();
+  cover = {path:n?.image||'', file:null, preview:''}; showCover();
+  $('content').innerHTML = bodyHtml||'';
+  $('editor').classList.remove('hidden');
   $('editor').scrollIntoView({behavior:'smooth'});
 }
 async function edit(slug){
   const n = index.newsletters.find(x=>x.slug===slug); if(!n) return;
   try{
-    const src = await getFile(srcPath(n));
-    openEditor({...n, content: src ? src.text : ''});
-    if(!src) toast('The saved content for this issue was not found, so the editor is empty.','err');
+    let body = '';
+    if(!isExternal(n)){
+      const src = await getFile(srcPath(n));
+      body = src ? sourceToHtml(n)(src.text) : '';
+      if(!src) toast('The saved content for this issue was not found, so the editor is empty.','err');
+    }
+    openEditor(n, body);
   }catch(e){ toast(e.message,'err'); }
 }
+async function pickCover(file){
+  if(!file) return;
+  try{
+    const r = await resizeImage(file);
+    cover.file = r; cover.preview = await blobToDataUrl(r.blob); showCover();
+  }catch(e){ toast(e.message,'err'); }
+  $('coverFile').value = '';
+}
+
+/* ---------- visual editor toolbar ---------- */
+const ed = () => $('content');
+function run(cmd, val){ ed().focus(); document.execCommand(cmd, false, val); }
+async function insertBodyImage(file){
+  if(!file) return;
+  try{
+    const r = await resizeImage(file);
+    run('insertImage', await blobToDataUrl(r.blob));
+  }catch(e){ toast(e.message,'err'); }
+  $('bodyFile').value = '';
+}
+$('toolbar').addEventListener('mousedown', e => { if(e.target.closest('button')) e.preventDefault(); });   /* keep selection in the editor */
+$('toolbar').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const c = b.dataset.cmd;
+  if(c==='h2'||c==='h3'||c==='p') run('formatBlock', c);
+  else if(c==='bold') run('bold'); else if(c==='italic') run('italic');
+  else if(c==='ul') run('insertUnorderedList'); else if(c==='ol') run('insertOrderedList');
+  else if(c==='quote') run('formatBlock','blockquote');
+  else if(c==='clear'){ run('removeFormat'); run('formatBlock','p'); }
+  else if(c==='link'){
+    const sel = getSelection(); if(!sel || sel.isCollapsed) return toast('Select the text you want to link first','err');
+    const u = prompt('Link address (https://...)'); if(u && safeUrl(u)!=='#') run('createLink', u);
+  }
+  else if(c==='img') $('bodyFile').click();
+});
+ed().addEventListener('paste', e => {                  /* pasted content is cleaned, never raw */
+  e.preventDefault();
+  const h = e.clipboardData.getData('text/html'), t = e.clipboardData.getData('text/plain');
+  document.execCommand('insertHTML', false, h ? sanitize(h) : esc(t).replace(/\n/g,'<br>'));
+});
+try{ document.execCommand('defaultParagraphSeparator', false, 'p'); }catch(e){}
+
 async function save(){
   const title=$('title').value.trim();
   const slug = slugify($('slug').value.trim() || title);
   if(!title||!slug) return toast('Add a title first','err');
-  const content = $('content').value;
-  if(!content.trim()) return toast('Add some content first','err');
-  const image = $('image').value.trim();
-  if(image && !/^(https?:\/\/|assets\/)/i.test(image)) return toast('Cover image must start with https:// or assets/','err');
+  const url = $('url').value.trim();
+  if(url && !/^https?:\/\//i.test(url)) return toast('The document link must start with https://','err');
+  const hasText = ed().textContent.trim().length>0 || ed().querySelector('img');
+  if(!hasText && !url) return toast('Write some content, or add a link to an existing document','err');
   $('save').disabled = true;
   try{
     index = await readIndex();                       /* always start from the latest list */
     if(!editingSlug && index.newsletters.some(n=>n.slug===slug)) throw new Error('A newsletter with this address already exists');
-    const n = {slug, title, date:$('date').value, summary:$('summary').value.trim(), image, published:$('published').value==='1', format:$('format').value};
     const prev = index.newsletters.find(x=>x.slug===slug);
-    if(prev && prev.format!==n.format) await delFile(srcPath(prev), `Remove old source: ${title}`);
-    await putFile(srcPath(n), content, `Save newsletter content: ${title}`);
-    await putFile(`newsletters/${slug}.html`, pageHtml(n, renderBody(n.format, content)), `Publish newsletter page: ${title}`);
+
+    /* upload any new images first */
+    let image = cover.path;
+    if(cover.file){ toast('Uploading image...'); image = await uploadImage(cover.file.blob, cover.file.ext, slug); }
+    const box = document.createElement('div'); box.innerHTML = ed().innerHTML;
+    for(const img of box.querySelectorAll('img[src^="data:"]')){
+      const blob = await (await fetch(img.getAttribute('src'))).blob();
+      const ext = blob.type.includes('png')?'png':blob.type.includes('webp')?'webp':blob.type.includes('gif')?'gif':'jpg';
+      img.setAttribute('src', await uploadImage(blob, ext, slug));
+    }
+    const content = hasText ? sanitize(box.innerHTML) : '';
+
+    const n = {slug, title, date:$('date').value, summary:$('summary').value.trim(), image, published:$('published').value==='1'};
+    if(url) n.url = url;
+    if(content) n.hasPage = true;
+    if(prev && prev.format==='md') await delFile(srcPath(prev), `Remove old source: ${title}`);
+    if(content){
+      await putFile(srcPath(n), content, `Save newsletter content: ${title}`);
+      await putFile(pageUrl(n), pageHtml(n, pageBody(content)), `Publish newsletter page: ${title}`);
+    }else if(prev && prev.hasPage){                  /* content was cleared: fall back to the link */
+      await delFile(pageUrl(n), `Remove newsletter page: ${slug}`); await delFile(srcPath(prev), `Remove newsletter content: ${slug}`);
+    }
     const i = index.newsletters.findIndex(x=>x.slug===slug);
     if(i>=0) index.newsletters[i]=n; else index.newsletters.push(n);
     await writeIndex(index, `${editingSlug?'Update':'Add'} newsletter: ${title}`);
@@ -296,8 +449,10 @@ async function remove(slug){
   try{
     index = await readIndex();
     const n = index.newsletters.find(x=>x.slug===slug);
-    await delFile(`newsletters/${slug}.html`, `Delete newsletter page: ${slug}`);
-    if(n) await delFile(srcPath(n), `Delete newsletter content: ${slug}`);
+    if(n && !isExternal(n)){
+      await delFile(pageUrl(n), `Delete newsletter page: ${slug}`);
+      await delFile(srcPath(n), `Delete newsletter content: ${slug}`);
+    }
     index.newsletters = index.newsletters.filter(x=>x.slug!==slug);
     await writeIndex(index, `Remove newsletter: ${slug}`);
     renderList(); toast('Deleted');
@@ -308,8 +463,9 @@ async function rebuild(){
   $('rebuild').disabled = true;
   try{
     for(const n of index.newsletters){
+      if(isExternal(n)) continue;
       const src = await getFile(srcPath(n)); if(!src) continue;
-      await putFile(`newsletters/${n.slug}.html`, pageHtml(n, renderBody(n.format, src.text)), `Rebuild newsletter page: ${n.slug}`);
+      await putFile(pageUrl(n), pageHtml(n, pageBody(sourceToHtml(n)(src.text))), `Rebuild newsletter page: ${n.slug}`);
     }
     toast('All pages rebuilt');
   }catch(e){ toast(e.message,'err'); }
@@ -321,8 +477,10 @@ $('new').onclick = () => openEditor(null);
 $('cancel').onclick = () => $('editor').classList.add('hidden');
 $('save').onclick = save;
 $('rebuild').onclick = rebuild;
-$('content').oninput = updatePreview;
-$('format').onchange = updatePreview;
+$('coverPick').onclick = () => $('coverFile').click();
+$('coverFile').onchange = e => pickCover(e.target.files[0]);
+$('bodyFile').onchange = e => insertBodyImage(e.target.files[0]);
+$('coverClear').onclick = () => { cover = {path:'', file:null, preview:''}; showCover(); };
 $('title').oninput = () => { if(!editingSlug) $('slug').value = slugify($('title').value); };
 $('list').onclick = e => {
   const b = e.target.closest('button'); if(!b) return;
