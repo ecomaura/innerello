@@ -278,6 +278,7 @@ async function uploadImage(blob, ext, slug){
 const LINKS=[['index.html','Home'],['about.html','About Us'],['corporate.html','Corporate'],['institutes.html','Institutes'],['insights.html','Insights'],['newsletters.html','Newsletters'],['contact.html','Contact Us']];
 function pageHtml(n, body){
   const nav = LINKS.map(([h,t])=>`<li><a href="../${h}"${h==='newsletters.html'?' class=on':''}>${t}</a></li>`).join('');
+  const fnav = LINKS.filter(([h])=>h!=='newsletters.html').map(([h,t])=>`<li><a href="../${h}">${t}</a></li>`).join('');   /* footer: Insights only, no Newsletters */
   const img = n.image ? (/^https?:/i.test(n.image) ? n.image : '../'+n.image.replace(/^\.?\//,'')) : '';
   const desc = esc(n.summary||'');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -294,7 +295,7 @@ ${body}
 </article>
 <div class="nl-foot"><a class="btn o sm" href="../newsletters.html">More newsletters</a><a class="btn wa sm" href="https://wa.me/917709419800?text=${encodeURIComponent('Hi Innerello, I read your newsletter: '+n.title)}" target="_blank" rel="noopener">Discuss this with us</a></div></div></section></main>
 <footer><div class="wrap"><div><div><a class="brand" style="color:#fff" href="../index.html"><img src="../assets/img/logo.png" alt="">Innerello</a><p style="margin-top:14px">Equipping individuals. Strengthening institutions. Elevating organizations.</p></div>
-<div><h3>Explore</h3><ul>${nav}<li><a href="../innora.html">Innora Learning</a></li></ul></div>
+<div><h3>Explore</h3><ul>${fnav}<li><a href="../innora.html">Innora Learning</a></li></ul></div>
 <div><h3>Solutions</h3><ul><li><a href="../corporate.html">Leadership development</a></li><li><a href="../corporate.html">Executive coaching</a></li><li><a href="../institutes.html">Faculty development</a></li><li><a href="../institutes.html">Placement readiness</a></li></ul></div>
 <div><h3>Contact</h3><ul><li><a href="mailto:info@innerello.com">info@innerello.com</a></li><li><a href="tel:+919121052932">+91 91210 52932</a></li><li>Mumbai / Thane, India</li><li><a href="https://linkedin.com/in/urmiroychoudhury" target="_blank" rel="noopener">LinkedIn</a></li></ul></div></div>
 <div class="fine">Innora Learning: A Learning Initiative by Innerello Consulting &amp; Learning. <a href="https://innoralearning.com" target="_blank" rel="noopener" style="text-decoration:underline">innoralearning.com</a><br>&copy; 2026 Innerello Consulting &amp; Learning. All rights reserved.</div></div></footer>
