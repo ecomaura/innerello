@@ -212,3 +212,22 @@ details[open] p{animation:open .8s var(--ease)}
 /* brand intro video */
 .video-frame{position:relative;width:min(960px,100%);margin:0 auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;box-shadow:0 24px 60px rgba(13,67,71,.18);background:#0d4347}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ===== Newsletters ===== */
+.nl-wrap{width:min(760px,92%);margin:auto}
+.pg h1.nl-t{max-width:26ch;font-size:clamp(2rem,4.4vw,3.2rem)}
+.pg .nl-meta{margin:14px 0 0;font-size:1rem;color:#bfe6e6}
+.pg .nl-back{display:inline-block;margin:0 0 20px;font-weight:600;color:var(--cyan);text-decoration:none}.pg .nl-back:hover{text-decoration:underline}
+.nl-cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);margin-bottom:36px}
+.nl-body{font-size:1.1rem;line-height:1.8}
+.nl-body>*+*{margin-top:1.1em}
+.nl-body h1,.nl-body h2{font-size:1.8rem;margin-top:1.7em}.nl-body h3,.nl-body h4{font-size:1.3rem;margin-top:1.5em}
+.nl-body a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.nl-body ul,.nl-body ol{padding-left:1.4em}.nl-body li+li{margin-top:.4em}
+.nl-body blockquote{border-left:4px solid var(--cyan);padding:4px 0 4px 22px;color:var(--mute);font-size:1.15rem}
+.nl-body img{border-radius:16px;margin-inline:auto}
+.nl-body hr{border:0;border-top:1px solid #dcebed;margin:2em 0}
+.nl-body code{background:var(--mint);padding:2px 6px;border-radius:6px;font-size:.92em}
+.nl-foot{margin-top:56px;padding-top:28px;border-top:1px solid #dcebed;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.card .nl-date{font-size:.85rem;font-weight:600;color:var(--camel-d)}
+.nl-empty{grid-column:1/-1;padding:40px;border:1px dashed #bcd6d9;border-radius:var(--r);text-align:center;color:var(--mute)}

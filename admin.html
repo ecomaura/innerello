@@ -3,93 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Innerello – Newsletter Admin</title>
+<meta name="robots" content="noindex,nofollow">
+<title>Newsletter Admin | Innerello</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f7f4;--card:#fff;--text:#1d2a22;--muted:#6b7a70;--accent:#2f7d4f;--border:#dde3dc;--danger:#b3372f}
-@media (prefers-color-scheme:dark){:root{--bg:#141a16;--card:#1d2620;--text:#e8efe9;--muted:#93a39a;--accent:#5cc287;--border:#2c382f;--danger:#ef7d75}}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--text)}
-header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-h1{font-size:18px;margin:0}
-main{max-width:1000px;margin:0 auto;padding:24px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:18px}
-label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
-input,textarea,select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font:inherit}
-textarea{min-height:300px;font-family:ui-monospace,monospace;font-size:13px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+:root{--teal:#1C7D7D;--deep:#0D4347;--ink:#17313A;--mute:#55696F;--mint:#EEF8F8;--line:#dcebed;--danger:#b3372f}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--mint)}
+h1,h2{font-family:'Bricolage Grotesque',Figtree,sans-serif;letter-spacing:-.01em}
+header{background:var(--deep);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;font:700 1.15rem 'Bricolage Grotesque'}
+header img{width:34px}
+header .sub{font:500 .9rem Figtree;color:#9fd3d3}
+main{width:min(980px,94%);margin:28px auto 80px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px}
+h2{font-size:1.35rem;margin-bottom:6px}
+label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 5px}
+input,textarea,select{width:100%;font:inherit;padding:11px 14px;border:1px solid #bcd6d9;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #4CA3E2;outline-offset:2px}
+textarea{min-height:340px;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.row{grid-template-columns:1fr}}
-button{padding:8px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:inherit;cursor:pointer}
-button.ghost{background:transparent;color:var(--accent)}
-button.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
-button:disabled{opacity:.5;cursor:wait}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
-.item:last-child{border:0}
-.muted{color:var(--muted);font-size:13px}
-.badge{font-size:11px;padding:2px 7px;border-radius:10px;border:1px solid var(--border);color:var(--muted)}
-.actions{display:flex;gap:6px;flex-wrap:wrap}
-#status{position:sticky;top:0;padding:10px 24px;font-size:14px;display:none}
-#status.ok{display:block;background:#2f7d4f;color:#fff}
-#status.err{display:block;background:var(--danger);color:#fff}
-#preview{border:1px solid var(--border);border-radius:6px;padding:12px;margin-top:8px;background:var(--bg)}
-.hidden{display:none}
+.hint{color:var(--mute);font-size:.88rem;margin-top:6px}
+button{font:600 .95rem Figtree;padding:10px 20px;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button:hover{background:var(--deep);border-color:var(--deep)}
+button.o{background:transparent;color:var(--teal)}button.o:hover{background:var(--teal);color:#fff}
+button.d{background:transparent;color:var(--danger);border-color:var(--danger)}button.d:hover{background:var(--danger);color:#fff}
+button:disabled{opacity:.55;cursor:wait}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.item{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.item strong{display:block}
+.meta{color:var(--mute);font-size:.88rem}
+.badge{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 10px;border-radius:999px;background:#e1f7ea;color:#14633a;margin-left:8px;vertical-align:middle}
+.badge.draft{background:#fdf0d8;color:#8a5a12}
+#toast{position:sticky;top:0;z-index:5;display:none;padding:12px 24px;font-weight:600;color:#fff}
+#toast.ok{display:block;background:#14633a}#toast.err{display:block;background:var(--danger)}
+.preview{border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:8px;background:#fff;font-size:1.02rem;line-height:1.75}
+.preview>*+*{margin-top:.9em}.preview img{max-width:100%;border-radius:12px}.preview blockquote{border-left:4px solid #35C7CC;padding-left:16px;color:var(--mute)}.preview a{color:var(--teal)}
+.hidden{display:none!important}
+.empty{padding:26px 0 8px;color:var(--mute)}
 </style>
 </head>
 <body>
 <header>
-  <h1>Innerello · Newsletter Admin</h1>
-  <button class="ghost" id="logout" class="hidden">Forget token</button>
+  <a href="index.html"><img src="assets/img/logo.png" alt="">Innerello</a>
+  <span class="sub">Newsletter admin</span>
+  <button class="o hidden" id="logout" style="color:#fff;border-color:#fff">Disconnect</button>
 </header>
-<div id="status"></div>
+<div id="toast" role="status"></div>
 <main>
   <section class="card" id="auth">
-    <strong>Connect to GitHub</strong>
+    <h2>Connect to GitHub</h2>
+    <p class="hint">Use a fine-grained token with <b>Contents: Read and write</b> on this repository. It stays in this browser tab only and is never written to the site.</p>
     <div class="row">
-      <div><label>Repository</label><input id="repo" value="ecomaura/innerello"></div>
-      <div><label>Branch (blank = default)</label><input id="branch" placeholder="main"></div>
+      <div><label for="repo">Repository</label><input id="repo" value="ecomaura/innerello"></div>
+      <div><label for="branch">Branch</label><input id="branch" value="main"></div>
     </div>
-    <label>Personal access token (needs <em>Contents: read &amp; write</em> on this repo)</label>
+    <label for="token">Personal access token</label>
     <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
-    <p class="muted">Stored only in this tab's sessionStorage. Never saved in the repo.</p>
-    <button id="connect">Connect</button>
+    <p style="margin-top:16px"><button id="connect">Connect</button></p>
   </section>
 
   <div id="app" class="hidden">
     <section class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Newsletters</strong>
-        <button id="new">+ New newsletter</button>
+      <div class="bar">
+        <h2>Newsletters</h2>
+        <div class="actions">
+          <button class="o" id="rebuild" title="Re-create every newsletter page from its saved content">Rebuild all pages</button>
+          <button id="new">New newsletter</button>
+        </div>
       </div>
       <div id="list"></div>
     </section>
 
     <section class="card hidden" id="editor">
-      <strong id="edTitle">New newsletter</strong>
+      <h2 id="edTitle">New newsletter</h2>
       <div class="row">
-        <div><label>Title</label><input id="title"></div>
-        <div><label>Slug (URL name)</label><input id="slug" placeholder="my-first-issue"></div>
+        <div><label for="title">Title</label><input id="title"></div>
+        <div><label for="slug">Page address</label><input id="slug" placeholder="my-first-issue"><p class="hint" id="slugHint"></p></div>
       </div>
       <div class="row">
-        <div><label>Date</label><input id="date" type="date"></div>
-        <div><label>Status</label>
-          <select id="published"><option value="1">Published</option><option value="0">Draft (hidden from list)</option></select>
-        </div>
+        <div><label for="date">Date</label><input id="date" type="date"></div>
+        <div><label for="published">Status</label>
+          <select id="published"><option value="1">Published</option><option value="0">Draft (page exists, not listed)</option></select></div>
       </div>
-      <label>Summary (shown in the list)</label>
+      <label for="summary">Summary <span class="meta">(one or two sentences on the listing card)</span></label>
       <input id="summary">
+      <label for="image">Cover image link <span class="meta">(optional, https:// or assets/img/... path)</span></label>
+      <input id="image" placeholder="https://...">
       <div class="row">
-        <div><label>Content format</label>
-          <select id="format"><option value="md">Markdown</option><option value="html">Raw HTML</option></select>
-        </div>
-        <div><label>&nbsp;</label><button class="ghost" id="previewBtn" type="button">Refresh preview</button></div>
+        <div><label for="format">Content format</label>
+          <select id="format"><option value="md">Simple formatting (Markdown)</option><option value="html">HTML</option></select></div>
+        <div><label>&nbsp;</label><p class="hint" style="margin:0">Markdown: # Heading, **bold**, *italic*, [link](https://...), ![image](https://...), - list, &gt; quote</p></div>
       </div>
-      <label>Content</label>
+      <label for="content">Content</label>
       <textarea id="content"></textarea>
-      <div id="preview"></div>
-      <p class="actions" style="margin-top:14px">
-        <button id="save">Save &amp; publish to GitHub</button>
-        <button class="ghost" id="cancel">Cancel</button>
-      </p>
+      <label>Preview</label>
+      <div class="preview" id="preview"></div>
+      <div class="actions" style="margin-top:20px">
+        <button id="save">Save and publish</button>
+        <button class="o" id="cancel">Cancel</button>
+      </div>
     </section>
   </div>
 </main>
@@ -97,53 +114,63 @@ button:disabled{opacity:.5;cursor:wait}
 <script>
 const $ = id => document.getElementById(id);
 let cfg = {repo:'', branch:'', token:''};
-let index = {newsletters: []}, indexSha = null, editingSlug = null;
+let index = {newsletters:[]}, editingSlug = null;
+const VER = '20261211';
 
-const b64e = s => btoa(unescape(encodeURIComponent(s)));
-const b64d = s => decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
-const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const slugify = s => s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+/* ---------- helpers ---------- */
+const b64e = s => { const b = new TextEncoder().encode(s); let t=''; for(let i=0;i<b.length;i+=8192) t+=String.fromCharCode(...b.subarray(i,i+8192)); return btoa(t); };
+const b64d = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')), c=>c.charCodeAt(0)));
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slugify = s => s.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const safeUrl = u => /^(https?:\/\/|mailto:|tel:|\/|\.\/|\.\.\/|#|assets\/)/i.test(u) ? u : '#';
+const fmtDate = d => { const x=new Date(d+'T00:00:00'); return isNaN(x)?'':x.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}); };
+let toastTimer;
+function toast(text, type='ok'){ const t=$('toast'); t.textContent=text; t.className=type; clearTimeout(toastTimer); if(type==='ok') toastTimer=setTimeout(()=>t.className='',4500); }
 
-function msg(text, type='ok'){ const s=$('status'); s.textContent=text; s.className=type; if(type==='ok') setTimeout(()=>s.className='',3500); }
-
+/* ---------- GitHub API ---------- */
 async function gh(path, opts={}){
-  const r = await fetch(`https://api.github.com/repos/${cfg.repo}/${path}`, {
+  const r = await fetch(`https://api.github.com/repos/${cfg.repo}${path}`, {
     ...opts,
-    headers:{Authorization:`Bearer ${cfg.token}`,Accept:'application/vnd.github+json','Content-Type':'application/json'}
+    headers:{Authorization:`Bearer ${cfg.token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}
   });
   if(r.status===404) return null;
-  const data = await r.json();
+  const data = await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(data.message || r.statusText);
   return data;
 }
-const refQ = () => cfg.branch ? `?ref=${encodeURIComponent(cfg.branch)}` : '';
+const ref = () => `?ref=${encodeURIComponent(cfg.branch)}`;
 async function getFile(path){
-  const d = await gh(`contents/${path}${refQ()}`);
-  return d ? {sha:d.sha, text:b64d(d.content)} : null;
+  const d = await gh(`/contents/${path}${ref()}`);
+  return d && d.content!==undefined ? {sha:d.sha, text:b64d(d.content)} : null;
 }
 async function putFile(path, text, message){
-  const existing = await gh(`contents/${path}${refQ()}`);
-  const body = {message, content:b64e(text)};
-  if(existing) body.sha = existing.sha;
-  if(cfg.branch) body.branch = cfg.branch;
-  return gh(`contents/${path}`, {method:'PUT', body:JSON.stringify(body)});
+  const old = await gh(`/contents/${path}${ref()}`);
+  const body = {message, content:b64e(text), branch:cfg.branch};
+  if(old) body.sha = old.sha;
+  return gh(`/contents/${path}`, {method:'PUT', body:JSON.stringify(body)});
 }
 async function delFile(path, message){
-  const existing = await gh(`contents/${path}${refQ()}`);
-  if(!existing) return;
-  const body = {message, sha:existing.sha};
-  if(cfg.branch) body.branch = cfg.branch;
-  return gh(`contents/${path}`, {method:'DELETE', body:JSON.stringify(body)});
+  const old = await gh(`/contents/${path}${ref()}`);
+  if(!old) return;
+  return gh(`/contents/${path}`, {method:'DELETE', body:JSON.stringify({message, sha:old.sha, branch:cfg.branch})});
 }
+async function readIndex(){
+  const f = await getFile('data/newsletters.json');
+  let d = {newsletters:[]};
+  if(f){ try{ d = JSON.parse(f.text); }catch(e){ throw new Error('data/newsletters.json is not valid JSON'); } }
+  if(!Array.isArray(d.newsletters)) d.newsletters = [];
+  return d;
+}
+const writeIndex = (d, msg) => putFile('data/newsletters.json', JSON.stringify(d,null,2)+'\n', msg);
+const srcPath = n => `data/sources/${n.slug}.${n.format==='html'?'html':'md'}`;
 
 /* ---------- Markdown ---------- */
 function inline(s){
-  s = esc(s);
-  return s
-   .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,'<img src="$2" alt="$1">')
-   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2">$1</a>')
+  return esc(s)
+   .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,a,u)=>`<img src="${safeUrl(u)}" alt="${a}" loading="lazy">`)
+   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>`<a href="${safeUrl(u)}">${t}</a>`)
    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
-   .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+   .replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<em>$2</em>')
    .replace(/`([^`]+)`/g,'<code>$1</code>');
 }
 function md(src){
@@ -157,139 +184,150 @@ function md(src){
     else if((m=l.match(/^[-*]\s+(.*)/))){ flushP(); if(list!=='ul'){flushL(); out+='<ul>\n'; list='ul';} out+=`<li>${inline(m[1])}</li>\n`; }
     else if((m=l.match(/^\d+\.\s+(.*)/))){ flushP(); if(list!=='ol'){flushL(); out+='<ol>\n'; list='ol';} out+=`<li>${inline(m[1])}</li>\n`; }
     else if((m=l.match(/^>\s?(.*)/))){ flushP(); flushL(); out+=`<blockquote>${inline(m[1])}</blockquote>\n`; }
-    else if(/^---+$/.test(l)){ flushP(); flushL(); out+='<hr>\n'; }
+    else if(/^---+$/.test(l.trim())){ flushP(); flushL(); out+='<hr>\n'; }
     else { flushL(); para.push(l); }
   }
   flushP(); flushL(); return out;
 }
-const render = () => $('format').value==='html' ? $('content').value : md($('content').value);
-const updatePreview = () => $('preview').innerHTML = render();
+const renderBody = (format, text) => format==='html' ? text : md(text);
+const updatePreview = () => { $('preview').innerHTML = renderBody($('format').value, $('content').value) || '<p class="meta">Nothing to preview yet.</p>'; };
 
-/* ---------- Page template ---------- */
+/* ---------- Newsletter page template (uses the site's own header, footer and CSS) ---------- */
+const LINKS=[['index.html','Home'],['about.html','About Us'],['corporate.html','Corporate'],['institutes.html','Institutes'],['insights.html','Insights'],['newsletters.html','Newsletters'],['contact.html','Contact Us']];
 function pageHtml(n, body){
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(n.title)} – Innerello</title>
-<meta name="description" content="${esc(n.summary||'')}">
-<style>
-:root{--bg:#fbfbf8;--text:#1d2a22;--muted:#6b7a70;--accent:#2f7d4f}
-@media (prefers-color-scheme:dark){:root{--bg:#141a16;--text:#e8efe9;--muted:#93a39a;--accent:#5cc287}}
-body{margin:0;background:var(--bg);color:var(--text);font:18px/1.7 Georgia,serif}
-main{max-width:680px;margin:0 auto;padding:40px 20px}
-a{color:var(--accent)} img{max-width:100%;height:auto;border-radius:6px}
-h1{font-size:2em;line-height:1.2;margin:.3em 0}
-.meta{color:var(--muted);font:14px system-ui,sans-serif}
-blockquote{margin:1em 0;padding-left:1em;border-left:3px solid var(--accent);color:var(--muted)}
-</style>
-</head>
-<body>
-<main>
-<p class="meta"><a href="../index.html">← All newsletters</a></p>
-<h1>${esc(n.title)}</h1>
-<p class="meta">${esc(n.date||'')}</p>
-<article>
+  const nav = LINKS.map(([h,t])=>`<li><a href="../${h}"${h==='newsletters.html'?' class=on':''}>${t}</a></li>`).join('');
+  const img = n.image ? (/^https?:/i.test(n.image) ? n.image : '../'+n.image.replace(/^\.?\//,'')) : '';
+  const desc = esc(n.summary||'');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(n.title)} | Innerello</title>
+<meta name="description" content="${desc}">
+<meta property="og:title" content="${esc(n.title)}"><meta property="og:description" content="${desc}"><meta property="og:type" content="article">${img?`<meta property="og:image" content="${esc(img)}">`:''}
+${n.published?'':'<meta name="robots" content="noindex">'}
+<link rel="icon" href="../assets/img/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/main.css?v=${VER}"></head><body>
+<div class="top">Looking for courses as an individual? <a href="../innora.html">Visit Innora Learning</a></div>
+<header><div class="wrap nav"><a class="brand" href="../index.html"><img src="../assets/img/logo.png" alt="">Innerello</a><button class="burger" aria-label="Menu" aria-expanded="false">Menu</button><ul>${nav}</ul><a class="btn wa sm" data-talk href="../contact.html">Talk to us</a></div></header>
+<main><div class="pg"><div class="wrap"><a class="nl-back" href="../newsletters.html">&larr; All newsletters</a><h1 class="nl-t">${esc(n.title)}</h1>${n.date?`<p class="nl-meta">${esc(fmtDate(n.date))}</p>`:''}</div></div>
+<section><div class="nl-wrap">${img?`<img class="nl-cover" src="${esc(img)}" alt="">`:''}<article class="nl-body">
 ${body}
 </article>
-</main>
-</body>
-</html>
+<div class="nl-foot"><a class="btn o sm" href="../newsletters.html">More newsletters</a><a class="btn wa sm" href="https://wa.me/917709419800?text=${encodeURIComponent('Hi Innerello, I read your newsletter: '+n.title)}" target="_blank" rel="noopener">Discuss this with us</a></div></div></section></main>
+<footer><div class="wrap"><div><div><a class="brand" style="color:#fff" href="../index.html"><img src="../assets/img/logo.png" alt="">Innerello</a><p style="margin-top:14px">Equipping individuals. Strengthening institutions. Elevating organizations.</p></div>
+<div><h3>Explore</h3><ul>${nav}<li><a href="../innora.html">Innora Learning</a></li></ul></div>
+<div><h3>Solutions</h3><ul><li><a href="../corporate.html">Leadership development</a></li><li><a href="../corporate.html">Executive coaching</a></li><li><a href="../institutes.html">Faculty development</a></li><li><a href="../institutes.html">Placement readiness</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="mailto:info@innerello.com">info@innerello.com</a></li><li><a href="tel:+919121052932">+91 91210 52932</a></li><li>Mumbai / Thane, India</li><li><a href="https://linkedin.com/in/urmiroychoudhury" target="_blank" rel="noopener">LinkedIn</a></li></ul></div></div>
+<div class="fine">Innora Learning: A Learning Initiative by Innerello Consulting &amp; Learning. <a href="https://innoralearning.com" target="_blank" rel="noopener" style="text-decoration:underline">innoralearning.com</a><br>&copy; 2026 Innerello Consulting &amp; Learning. All rights reserved.</div></div></footer>
+<a class="fab" target="_blank" rel="noopener" href="https://wa.me/917709419800?text=Hi%20Innerello%2C%20I%20would%20like%20to%20start%20a%20conversation." aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.800 1.500 6.900 0 12.600-5.600 12.600-12.500S23 3 16 3zm6.300 17.200c-.3.800-1.600 1.500-2.200 1.600-.6.100-1.300.1-2.100-.1-.5-.2-1.200-.4-2-.8-3.500-1.500-5.700-5-5.900-5.200-.2-.2-1.400-1.900-1.400-3.600s.9-2.500 1.200-2.900c.3-.3.700-.4.900-.4h.7c.2 0 .5-.1.800.6l1.100 2.700c.1.200.1.400 0 .6l-.5.700c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l2.200 1c.3.100.5.200.5.400.1.100.1.800-.2 1.500z"/></svg><span>Chat on WhatsApp</span></a><script src="../js/main.js?v=20261210"><\/script></body></html>
 `;
 }
 
 /* ---------- UI ---------- */
 async function connect(){
-  cfg = {repo:$('repo').value.trim(), branch:$('branch').value.trim(), token:$('token').value.trim()};
-  if(!cfg.repo || !cfg.token) return msg('Repo and token are required','err');
+  cfg = {repo:$('repo').value.trim(), branch:$('branch').value.trim()||'main', token:$('token').value.trim()};
+  if(!cfg.repo || !cfg.token) return toast('Enter the repository and token','err');
+  $('connect').disabled = true;
   try{
     const repo = await gh('');
-    if(!repo) throw new Error('Repo not found or token lacks access');
-    if(!cfg.branch) cfg.branch = repo.default_branch;
+    if(!repo) throw new Error('Repository not found, or the token has no access to it');
+    if(repo.permissions && !repo.permissions.push) throw new Error('This token can read the repository but not write to it');
     sessionStorage.setItem('inn_cfg', JSON.stringify(cfg));
-    $('auth').classList.add('hidden'); $('app').classList.remove('hidden');
+    $('auth').classList.add('hidden'); $('app').classList.remove('hidden'); $('logout').classList.remove('hidden');
     await loadIndex();
-    msg('Connected');
-  }catch(e){ msg(e.message,'err'); }
+    toast('Connected');
+  }catch(e){ toast(e.message,'err'); }
+  $('connect').disabled = false;
 }
-async function loadIndex(){
-  const f = await getFile('data/newsletters.json');
-  if(f){ indexSha=f.sha; index=JSON.parse(f.text); } else index={newsletters:[]};
-  if(!Array.isArray(index.newsletters)) index.newsletters=[];
-  renderList();
-}
+async function loadIndex(){ index = await readIndex(); renderList(); }
 function renderList(){
   const items = [...index.newsletters].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   $('list').innerHTML = items.length ? items.map(n=>`
     <div class="item">
-      <div><strong>${esc(n.title)}</strong> <span class="badge">${n.published?'published':'draft'}</span>
-      <div class="muted">${esc(n.date||'')} · newsletters/${esc(n.slug)}.html</div></div>
-      <div class="actions">
-        <button class="ghost" data-edit="${esc(n.slug)}">Edit</button>
-        <button class="danger" data-del="${esc(n.slug)}">Delete</button>
-      </div>
-    </div>`).join('') : '<p class="muted">No newsletters yet.</p>';
+      <div><strong>${esc(n.title)}<span class="badge ${n.published?'':'draft'}">${n.published?'Published':'Draft'}</span></strong>
+        <span class="meta">${esc(n.date||'')} &middot; <a href="newsletters/${esc(n.slug)}.html" target="_blank" rel="noopener">newsletters/${esc(n.slug)}.html</a></span></div>
+      <div class="actions"><button class="o" data-edit="${esc(n.slug)}">Edit</button><button class="d" data-del="${esc(n.slug)}">Delete</button></div>
+    </div>`).join('') : '<p class="empty">No newsletters yet. Select <b>New newsletter</b> to write the first one.</p>';
 }
 function openEditor(n){
   editingSlug = n ? n.slug : null;
   $('edTitle').textContent = n ? 'Edit newsletter' : 'New newsletter';
   $('title').value = n?.title||''; $('slug').value = n?.slug||''; $('slug').disabled = !!n;
+  $('slugHint').textContent = n ? 'The address cannot change after publishing.' : 'Filled in from the title. This becomes newsletters/<address>.html';
   $('date').value = n?.date || new Date().toISOString().slice(0,10);
-  $('summary').value = n?.summary||''; $('published').value = (n?.published ?? true) ? '1':'0';
+  $('summary').value = n?.summary||''; $('image').value = n?.image||'';
+  $('published').value = (n?.published ?? true) ? '1':'0';
   $('format').value = n?.format||'md'; $('content').value = n?.content||'';
   $('editor').classList.remove('hidden'); updatePreview();
   $('editor').scrollIntoView({behavior:'smooth'});
 }
 async function edit(slug){
-  const n = index.newsletters.find(x=>x.slug===slug);
-  const ext = n.format==='html' ? 'html' : 'md';
-  const src = await getFile(`newsletters/${slug}.source.${ext}`);
-  openEditor({...n, content: src ? src.text : ''});
+  const n = index.newsletters.find(x=>x.slug===slug); if(!n) return;
+  try{
+    const src = await getFile(srcPath(n));
+    openEditor({...n, content: src ? src.text : ''});
+    if(!src) toast('The saved content for this issue was not found, so the editor is empty.','err');
+  }catch(e){ toast(e.message,'err'); }
 }
 async function save(){
-  const title=$('title').value.trim(); let slug=$('slug').value.trim() || slugify(title);
-  slug = slugify(slug);
-  if(!title||!slug) return msg('Title is required','err');
-  if(!editingSlug && index.newsletters.some(n=>n.slug===slug)) return msg('Slug already exists','err');
-  const n = {slug, title, date:$('date').value, summary:$('summary').value.trim(), published:$('published').value==='1', format:$('format').value};
+  const title=$('title').value.trim();
+  const slug = slugify($('slug').value.trim() || title);
+  if(!title||!slug) return toast('Add a title first','err');
+  const content = $('content').value;
+  if(!content.trim()) return toast('Add some content first','err');
+  const image = $('image').value.trim();
+  if(image && !/^(https?:\/\/|assets\/)/i.test(image)) return toast('Cover image must start with https:// or assets/','err');
   $('save').disabled = true;
   try{
-    const ext = n.format==='html'?'html':'md';
-    await putFile(`newsletters/${slug}.source.${ext}`, $('content').value, `Update source: ${title}`);
-    await putFile(`newsletters/${slug}.html`, pageHtml(n, render()), `Publish newsletter page: ${title}`);
+    index = await readIndex();                       /* always start from the latest list */
+    if(!editingSlug && index.newsletters.some(n=>n.slug===slug)) throw new Error('A newsletter with this address already exists');
+    const n = {slug, title, date:$('date').value, summary:$('summary').value.trim(), image, published:$('published').value==='1', format:$('format').value};
+    const prev = index.newsletters.find(x=>x.slug===slug);
+    if(prev && prev.format!==n.format) await delFile(srcPath(prev), `Remove old source: ${title}`);
+    await putFile(srcPath(n), content, `Save newsletter content: ${title}`);
+    await putFile(`newsletters/${slug}.html`, pageHtml(n, renderBody(n.format, content)), `Publish newsletter page: ${title}`);
     const i = index.newsletters.findIndex(x=>x.slug===slug);
     if(i>=0) index.newsletters[i]=n; else index.newsletters.push(n);
-    await putFile('data/newsletters.json', JSON.stringify(index,null,2), `Update newsletter index: ${title}`);
-    await loadIndex();
-    $('editor').classList.add('hidden');
-    msg('Saved to GitHub. GitHub Pages may take a minute to update.');
-  }catch(e){ msg(e.message,'err'); }
+    await writeIndex(index, `${editingSlug?'Update':'Add'} newsletter: ${title}`);
+    renderList(); $('editor').classList.add('hidden');
+    toast('Saved to GitHub. The live site updates in about a minute.');
+  }catch(e){ toast(e.message,'err'); }
   $('save').disabled = false;
 }
 async function remove(slug){
-  if(!confirm(`Delete "${slug}"? This removes its files from the repo.`)) return;
-  const n = index.newsletters.find(x=>x.slug===slug);
+  if(!confirm(`Delete "${slug}"? Its page and content are removed from the repository.`)) return;
   try{
-    await delFile(`newsletters/${slug}.html`, `Delete newsletter: ${slug}`);
-    await delFile(`newsletters/${slug}.source.${n?.format==='html'?'html':'md'}`, `Delete newsletter source: ${slug}`);
+    index = await readIndex();
+    const n = index.newsletters.find(x=>x.slug===slug);
+    await delFile(`newsletters/${slug}.html`, `Delete newsletter page: ${slug}`);
+    if(n) await delFile(srcPath(n), `Delete newsletter content: ${slug}`);
     index.newsletters = index.newsletters.filter(x=>x.slug!==slug);
-    await putFile('data/newsletters.json', JSON.stringify(index,null,2), `Remove from index: ${slug}`);
-    await loadIndex(); msg('Deleted');
-  }catch(e){ msg(e.message,'err'); }
+    await writeIndex(index, `Remove newsletter: ${slug}`);
+    renderList(); toast('Deleted');
+  }catch(e){ toast(e.message,'err'); }
+}
+async function rebuild(){
+  if(!index.newsletters.length) return toast('Nothing to rebuild yet','err');
+  $('rebuild').disabled = true;
+  try{
+    for(const n of index.newsletters){
+      const src = await getFile(srcPath(n)); if(!src) continue;
+      await putFile(`newsletters/${n.slug}.html`, pageHtml(n, renderBody(n.format, src.text)), `Rebuild newsletter page: ${n.slug}`);
+    }
+    toast('All pages rebuilt');
+  }catch(e){ toast(e.message,'err'); }
+  $('rebuild').disabled = false;
 }
 
 $('connect').onclick = connect;
 $('new').onclick = () => openEditor(null);
 $('cancel').onclick = () => $('editor').classList.add('hidden');
 $('save').onclick = save;
-$('previewBtn').onclick = updatePreview;
+$('rebuild').onclick = rebuild;
 $('content').oninput = updatePreview;
 $('format').onchange = updatePreview;
 $('title').oninput = () => { if(!editingSlug) $('slug').value = slugify($('title').value); };
 $('list').onclick = e => {
-  if(e.target.dataset.edit) edit(e.target.dataset.edit);
-  if(e.target.dataset.del) remove(e.target.dataset.del);
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.edit) edit(b.dataset.edit);
+  if(b.dataset.del) remove(b.dataset.del);
 };
 $('logout').onclick = () => { sessionStorage.removeItem('inn_cfg'); location.reload(); };
 
